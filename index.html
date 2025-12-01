@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligencia artificial.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main-content">
+
+  <!-- HERO -->
+  <section class="hero">
+  <div>
+    <h1>No competimos con el futuro.</h1>
+    <p>Lo dictamos.</p>
+    <button onclick="document.querySelector('#info').scrollIntoView({behavior:'smooth'})">Explorar</button>
+  </div>
+</section>
+
+<!-- BREVE EXPLICACIÓN DE IA -->
+<section class="ai-intro">
+  <p>
+    La inteligencia artificial (IA) es la capacidad de las máquinas para aprender, razonar y tomar decisiones de forma autónoma, transformando la manera en que trabajamos, estudiamos y nos comunicamos.
+  </p>
+</section>
+
+  <!-- INFORMACIÓN / TARJETAS -->
+  <section id="info">
+    <h2>Secciones Destacadas</h2>
+    <div class="cards">
+      <div class="card" data-content="Las nuevas generaciones están creciendo en un mundo donde la IA está presente en casi todo: desde aplicaciones educativas hasta plataformas de entretenimiento y herramientas de comunicación. Esto influye directamente en su manera de aprender y relacionarse con la tecnología. Hoy un estudiante puede resolver dudas en segundos, recibir explicaciones personalizadas o practicar habilidades con ayuda de sistemas inteligentes.">Impacto Generacional</div>
+
+      <div class="card" data-content="En el mundo empresarial, la inteligencia artificial se convirtió en una aliada clave. Las organizaciones la utilizan para analizar grandes cantidades de información, automatizar tareas repetitivas, predecir tendencias y mejorar la calidad de sus servicios. Esto permite tomar decisiones más rápidas, reducir errores y crear productos pensados especialmente para las necesidades de cada usuario.">Transformación Empresarial</div>
+
+      <div class="card" data-content="En los últimos años, los avances en inteligencia artificial han sido particularmente rápidos. Los modelos actuales pueden interpretar distintos tipos de información, resolver tareas complejas y colaborar con las personas en áreas como programación, diseño, análisis de datos o investigación científica. También se hicieron más accesibles: tecnologías que antes requerían grandes recursos ahora pueden usarse desde dispositivos comunes.">Avances Tecnológicos</div>
+
+      <div class="card" data-content="Lo que distingue a la IA de otras tecnologías anteriores es su capacidad de aprender y adaptarse. En lugar de ejecutar solo lo que se le indica, puede comprender contextos, generar nuevas respuestas y colaborar con las personas en tareas que requieren cierto nivel de razonamiento. Esto modifica la relación entre humanos y tecnología, que pasa de ser una herramienta rígida a un sistema más flexible y participativo.">Un Cambio</div>
+    </div>
+  </section>
+
+  <!-- ESTADÍSTICAS EN TIEMPO REAL -->
+  <section>
+    <h2>Adopción de IA por Sector</h2>
+    <div class="chart-container">
+      <canvas id="chart"></canvas>
+    </div>
+  </section>
+
+</div> <!-- /main-content -->
+
+<!-- MODAL -->
+<div class="modal-backdrop"></div>
+<div class="modal" id="modal">
+  <h3 id="modalTitle"></h3>
+  <p id="modalContent"></p>
+  <p id="modalExtra"></p>
+  <button class="close-modal">Cerrar</button>
+</div>
+
+<script>
+/* ================= Chart.js - Datos Reales ================= */
+const ctx = document.getElementById('chart').getContext('2d');
+const chart = new Chart(ctx, {
+  data: {
+    labels: ['Global', 'Manufactura', 'Finanzas', 'Retail', 'Salud', 'Tecnología'],
+    datasets: [
+      {
+        type: 'line',
+        label: 'Empresas que usan IA (%)',
+        data: [78, 77, 75, 60, 55, 80],
+        borderColor: 'rgba(54,162,235,1)',
+        backgroundColor: 'rgba(54,162,235,0.2)',
+        tension: 0.4,
+        fill: true,
+        yAxisID: 'y',
+      },
+      {
+        type: 'bar',
+        label: 'Adopción sectorial (%)',
+        data: [78, 77, 75, 60, 55, 80],
+        backgroundColor: [
+          'rgba(255,99,132,0.7)',
+          'rgba(255,159,64,0.7)',
+          'rgba(255,205,86,0.7)',
+          'rgba(75,192,192,0.7)',
+          'rgba(54,162,235,0.7)',
+          'rgba(153,102,255,0.7)'
+        ],
+        yAxisID: 'y1',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    stacked: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: {
+        type: 'linear',
+        display: true,
+        position: 'left',
+        title: { display: true, text: 'Empresas que usan IA (%)' },
+        min: 0,
+        max: 100
+      },
+      y1: {
+        type: 'linear',
+        display: true,
+        position: 'right',
+        title: { display: true, text: 'Adopción sectorial (%)' },
+        grid: { drawOnChartArea: false },
+        min: 0,
+        max: 100
+      }
+    }
+  }
+});
+
+/* ================= GSAP ================= */
+gsap.from(".hero h1",{y:50,opacity:0,duration:1,ease:"power3.out"});
+gsap.from(".hero p",{y:50,opacity:0,duration:1,delay:0.3,ease:"power3.out"});
+gsap.from(".hero button",{y:50,opacity:0,duration:1,delay:0.6,ease:"power3.out"});
+gsap.utils.toArray(".card").forEach(card=>{
+  gsap.from(card,{
+    scrollTrigger:{trigger: card,start:"top 80%"},
+    y:50,opacity:0,duration:0.8,ease:"power3.out"
+  });
+});
+
+/* ================= MODAL ================= */
+const cards = document.querySelectorAll('.card');
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalContent = document.getElementById('modalContent');
+const modalExtra = document.getElementById('modalExtra');
+const backdrop = document.querySelector('.modal-backdrop');
+const closeBtn = document.querySelector('.close-modal');
+const mainContent = document.getElementById('main-content');
+
+const extraTexts = [
+  "Este escenario abre muchas oportunidades, pero también plantea la necesidad de enseñar a distinguir información confiable, comprender cómo funcionan estas herramientas y usarlas de forma responsable. La alfabetización digital ya no se limita a saber usar una computadora; ahora incluye entender cómo se comportan los modelos de IA y qué impacto pueden tener en la vida cotidiana.",
+  "Un caso destacado es el de OpenAI, que comenzó como un proyecto de investigación y terminó expandiéndose hacia un conjunto de herramientas con aplicaciones en múltiples sectores. Sus modelos multimodales —capaces de trabajar con texto, imágenes, audio y video— permiten desarrollar soluciones más completas y flexibles. Este crecimiento refleja un cambio importante: la IA dejó de ser un accesorio tecnológico para convertirse en el núcleo de nuevas estrategias de negocio y de innovación.",
+  "Gracias a esto, la IA está impulsando progresos en áreas como la salud, el clima, la educación y la exploración espacial. Ayuda a acelerar investigaciones, a analizar grandes volúmenes de información y a encontrar patrones que serían difíciles de detectar de manera manual.",
+  "Además, este cambio redefine cómo se crean contenidos, cómo se toman decisiones y cómo se desarrollan proyectos. La IA no reemplaza el pensamiento humano, pero sí lo complementa, ampliando las posibilidades de lo que podemos hacer."
+];
+
+cards.forEach((card, i) => {
+  card.addEventListener('click', () => {
+    modalTitle.textContent = card.textContent;
+    modalContent.textContent = card.dataset.content;
+    modalExtra.textContent = extraTexts[i];
+    modal.classList.add('show');
+    backdrop.style.opacity = "1";
+    backdrop.style.pointerEvents = "all";
+    mainContent.classList.add('blurred');
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('show');
+  backdrop.style.opacity = "0";
+  backdrop.style.pointerEvents = "none";
+  mainContent.classList.remove('blurred');
+}
+
+closeBtn.addEventListener('click', closeModal);
+backdrop.addEventListener('click', closeModal);
+</script>
+
+<footer>
+  &copy; 2025 ENVYRA. All rights reserved. Step up or step aside.
+</footer>
+
+</body>
+</html>

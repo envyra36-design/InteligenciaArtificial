@@ -1,0 +1,248 @@
+/* ================= Global ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+}
+
+/* ================= Hero ================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  filter: blur(120px);
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hero button {
+  padding: 1rem 2rem;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  transform: scale(1.05);
+}
+
+/* ================= Secciones ================= */
+section {
+  padding: 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ================= Cards ================= */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  width: 250px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.4s;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  user-select: none; /* evita selección de texto accidental */
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* ================= Modal ================= */
+.modal-backdrop {
+  position: fixed;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1000;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.modal p {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.modal .close-modal {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #2196F3;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modal .close-modal:hover {
+  background: #1976D2;
+}
+
+/* ================= Gráfico ================= */
+.chart-container {
+  max-width: 600px;
+  width: 90%;
+}
+
+/* ================= Chat ================= */
+#chat-section {
+  max-width: 700px;
+  width: 90%;
+  margin-top: 3rem;
+}
+
+#chat {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(15px);
+  border-radius: 1rem;
+  padding: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.message {
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  margin: 0.5rem 0;
+}
+
+.user {
+  background: #d1e7dd;
+  text-align: right;
+}
+
+.bot {
+  background: #e2e3e5;
+  text-align: left;
+}
+
+#prompt {
+  width: 70%;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+}
+
+#send {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  margin-left: 0.5rem;
+}
+
+/* ================= Footer ================= */
+footer {
+  padding: 2rem;
+  text-align: center;
+  color: #555;
+}
+
+/* ================= Modal blur del fondo ================= */
+.blurred {
+  filter: blur(6px);
+  transition: filter 0.3s;
+}
+
+/* ================= Responsive ================= */
+@media(max-width:768px){
+  .cards { flex-direction: column; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 1.2rem; }
+  #prompt { width: 60%; }
+}
+
+
+
+.ai-intro {
+  padding: 2rem 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #444;
+  line-height: 1.6;
+}
